@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صالون لمستي - My Touch Salon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        body.en {
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        body.en .arabic-only {
+            display: none;
+        }
+        
+        body:not(.en) .english-only {
+            display: none;
+        }
+        
+        /* الأرقام العربية/الإنجليزية */
+        body.en .arabic-numbers {
+            display: none;
+        }
+        
+        body:not(.en) .english-numbers {
+            display: none;
+        }
+        
+        /* قائمة الجوال */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+        }
+        
+        body.en .mobile-menu {
+            right: auto;
+            left: -100%;
+            transition: left 0.3s ease;
+            box-shadow: 5px 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        body.en .mobile-menu.active {
+            left: 0;
+            right: auto;
+        }
+        
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            backdrop-filter: blur(3px);
+        }
+        
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* أنيميشن بسيطة */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: #ec4899;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+            z-index: 40;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #db2777;
+            transform: translateY(-5px);
+        }
+        
+        /* تحسين أداء الموبايل */
+        @media (max-width: 768px) {
+            .hover-scale:hover {
+                transform: none;
+            }
+            
+            .service-card:hover {
+                transform: translateY(-3px);
+            }
+        }
+        
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.03);
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+<!-- شريط التنقل العلوي -->
+<nav class="bg-white/95 backdrop-blur-sm shadow-md fixed w-full z-50 top-0">
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+            <!-- اللوجو -->
+            <div class="text-2xl font-bold text-pink-600 cursor-default">
+                <i class="fas fa-spa ml-2"></i>
+                <span class="arabic-only">لمستي</span>
+                <span class="english-only">My Touch</span>
+            </div>
+            
+            <!-- روابط سطح المكتب (مخفية في الجوال) -->
+            <div class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="#home" class="arabic-only text-gray-700 hover:text-pink-600 transition">الرئيسية</a>
+                <a href="#home" class="english-only text-gray-700 hover:text-pink-600 transition">Home</a>
+                
+                <a href="#services" class="arabic-only text-gray-700 hover:text-pink-600 transition">الخدمات</a>
+                <a href="#services" class="english-only text-gray-700 hover:text-pink-600 transition">Services</a>
+                
+                <a href="#offers" class="arabic-only text-gray-700 hover:text-pink-600 transition">العروض</a>
+                <a href="#offers" class="english-only text-gray-700 hover:text-pink-600 transition">Offers</a>
+                
+                <a href="#about" class="arabic-only text-gray-700 hover:text-pink-600 transition">من نحن</a>
+                <a href="#about" class="english-only text-gray-700 hover:text-pink-600 transition">About</a>
+                
+                <a href="#contact" class="arabic-only text-gray-700 hover:text-pink-600 transition">اتصل بنا</a>
+                <a href="#contact" class="english-only text-gray-700 hover:text-pink-600 transition">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <!-- زر تبديل اللغة -->
+                <button onclick="toggleLanguage()" class="hidden md:flex items-center space-x-2 space-x-reverse bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-full transition">
+                    <i class="fas fa-globe text-pink-600"></i>
+                    <span class="arabic-only text-sm font-medium">English</span>
+                    <span class="english-only text-sm font-medium">العربية</span>
+                </button>
+                
+                <!-- زر الحجز (يظهر في الديسكتوب) -->
+                <a href="#book" class="hidden md:inline-block bg-pink-600 text-white px-5 py-2 rounded-full hover:bg-pink-700 transition text-sm">
+                    <span class="arabic-only">احجزي الآن</span>
+                    <span class="english-only">Book Now</span>
+                </a>
+                
+                <!-- زر القائمة للجوال (الثلاث نقاط) -->
+                <button id="menuToggle" class="md:hidden text-gray-700 focus:outline-none" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl hover:text-pink-600 transition"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- قائمة الجوال -->
+<div id="mobileMenu" class="mobile-menu">
+    <!-- رأس القائمة -->
+    <div class="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+        <div class="text-xl font-bold text-pink-600">
+            <i class="fas fa-spa ml-2"></i>
+            <span class="arabic-only">لمستي</span>
+            <span class="english-only">My Touch</span>
+        </div>
+        <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-pink-600 text-xl">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <!-- روابط القائمة -->
+    <div class="space-y-4">
+        <a href="#home" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 transition py-2 px-3 rounded-lg hover:bg-pink-50">
+            <i class="fas fa-home ml-3 text-pink-400 w-5"></i>
+            <span class="arabic-only">الرئيسية</span>
+            <span class="english-only">Home</span>
+        </a>
+        
+        <a href="#services" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 transition py-2 px-3 rounded-lg hover:bg-pink-50">
+            <i class="fas fa-cut ml-3 text-pink-400 w-5"></i>
+            <span class="arabic-only">الخدمات</span>
+            <span class="english-only">Services</span>
+        </a>
+        
+        <a href="#offers" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 transition py-2 px-3 rounded-lg hover:bg-pink-50">
+            <i class="fas fa-tag ml-3 text-pink-400 w-5"></i>
+            <span class="arabic-only">العروض</span>
+            <span class="english-only">Offers</span>
+        </a>
+        
+        <a href="#about" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 transition py-2 px-3 rounded-lg hover:bg-pink-50">
+            <i class="fas fa-info-circle ml-3 text-pink-400 w-5"></i>
+            <span class="arabic-only">من نحن</span>
+            <span class="english-only">About</span>
+        </a>
+        
+        <a href="#contact" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 transition py-2 px-3 rounded-lg hover:bg-pink-50">
+            <i class="fas fa-phone ml-3 text-pink-400 w-5"></i>
+            <span class="arabic-only">اتصل بنا</span>
+            <span class="english-only">Contact</span>
+        </a>
+        
+        <a href="#book" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 transition py-2 px-3 rounded-lg hover:bg-pink-50">
+            <i class="fas fa-calendar-check ml-3 text-pink-400 w-5"></i>
+            <span class="arabic-only">احجزي الآن</span>
+            <span class="english-only">Book Now</span>
+        </a>
+    </div>
+    
+    <!-- زر اللغة للجوال -->
+    <div class="mt-6 pt-4 border-t border-gray-100">
+        <button onclick="toggleLanguage(); toggleMobileMenu()" class="w-full flex items-center justify-center space-x-2 space-x-reverse bg-gray-100 hover:bg-gray-200 py-3 rounded-full transition">
+            <i class="fas fa-globe text-pink-600"></i>
+            <span class="arabic-only text-sm font-medium">English</span>
+            <span class="english-only text-sm font-medium">العربية</span>
+        </button>
+    </div>
+</div>
+
+<!-- طبقة التعتيم -->
+<div id="menuOverlay" class="menu-overlay" onclick="toggleMobileMenu()"></div>
+
+<!-- زر العودة للأعلى -->
+<div id="backToTop" class="back-to-top" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- باقي محتوى الموقع (نفس الكود السابق) -->
+<section id="home" class="pt-16">
+    <!-- Hero Section -->
+    <div class="relative h-screen bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        
+        <div class="relative h-full flex items-center justify-center text-center">
+            <div class="text-white px-4 max-w-4xl">
+                <h1 class="text-5xl md:text-7xl font-bold mb-4">
+                    <span class="arabic-only">لمستي</span>
+                    <span class="english-only">My Touch</span>
+                </h1>
+                <p class="text-2xl md:text-3xl mb-6">Luxury Hair & Beauty Studio</p>
+                <p class="text-lg max-w-2xl mx-auto mb-8 opacity-90">
+                    <span class="arabic-only">نقدم لكِ أجمل لحظات الاسترخاء والجمال في صالوننا الفاخر. خبرة وجودة في عالم التجميل.</span>
+                    <span class="english-only">Experience the most beautiful moments of relaxation and beauty in our luxury salon. Expertise and quality in the world of beauty.</span>
+                </p>
+                <a href="#book" class="bg-pink-600 text-white px-10 py-4 rounded-full text-xl hover:bg-pink-700 transition inline-block hover-scale">
+                    <i class="fas fa-calendar-check ml-2"></i>
+                    <span class="arabic-only">احجزي موعدك الآن</span>
+                    <span class="english-only">Book Your Appointment Now</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- خدمات رئيسية -->
+    <div class="container mx-auto px-4 py-16">
+        <h2 class="text-4xl font-bold text-center mb-12">
+            <span class="arabic-only">خدماتنا المميزة</span>
+            <span class="english-only">Our Premium Services</span>
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- خدمة 1 -->
+            <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition service-card">
+                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-cut text-2xl text-pink-600"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">
+                    <span class="arabic-only">قص وتصفيف</span>
+                    <span class="english-only">Haircut & Styling</span>
+                </h3>
+                <p class="text-gray-600 text-sm mb-2">
+                    <span class="arabic-only">قصات عصرية وتصفيفات رائعة</span>
+                    <span class="english-only">Modern cuts and amazing styles</span>
+                </p>
+                <p class="text-xl font-bold text-pink-600">
+                    <span class="arabic-only">تبدأ من ١٥٠</span>
+                    <span class="english-only">From 150</span> 
+                    <span class="arabic-numbers">درهم</span>
+                    <span class="english-numbers">AED</span>
+                </p>
+            </div>
+            
+            <!-- خدمة 2 -->
+            <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition service-card">
+                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-paint-brush text-2xl text-pink-600"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">
+                    <span class="arabic-only">صبغات وتلوين</span>
+                    <span class="english-only">Hair Coloring</span>
+                </h3>
+                <p class="text-gray-600 text-sm mb-2">
+                    <span class="arabic-only">ألوان عصرية بأجود الخامات</span>
+                    <span class="english-only">Modern colors with premium products</span>
+                </p>
+                <p class="text-xl font-bold text-pink-600">
+                    <span class="arabic-only">تبدأ من ٣٠٠</span>
+                    <span class="english-only">From 300</span>
+                    <span class="arabic-numbers">درهم</span>
+                    <span class="english-numbers">AED</span>
+                </p>
+            </div>
+            
+            <!-- خدمة 3 -->
+            <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition service-card">
+                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-magic text-2xl text-pink-600"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">
+                    <span class="arabic-only">مكياج وتسريحات</span>
+                    <span class="english-only">Makeup & Hairstyles</span>
+                </h3>
+                <p class="text-gray-600 text-sm mb-2">
+                    <span class="arabic-only">لإطلالة ساحرة في المناسبات</span>
+                    <span class="english-only">For a stunning look on occasions</span>
+                </p>
+                <p class="text-xl font-bold text-pink-600">
+                    <span class="arabic-only">تبدأ من ٢٥٠</span>
+                    <span class="english-only">From 250</span>
+                    <span class="arabic-numbers">درهم</span>
+                    <span class="english-numbers">AED</span>
+                </p>
+            </div>
+            
+            <!-- خدمة 4 -->
+            <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition service-card">
+                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-spa text-2xl text-pink-600"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">
+                    <span class="arabic-only">عناية بالشعر</span>
+                    <span class="english-only">Hair Treatments</span>
+                </h3>
+                <p class="text-gray-600 text-sm mb-2">
+                    <span class="arabic-only">علاجات وبروتين للشعر</span>
+                    <span class="english-only">Treatments and protein for hair</span>
+                </p>
+                <p class="text-xl font-bold text-pink-600">
+                    <span class="arabic-only">تبدأ من ٢٠٠</span>
+                    <span class="english-only">From 200</span>
+                    <span class="arabic-numbers">درهم</span>
+                    <span class="english-numbers">AED</span>
+                </p>
+            </div>
+            
+            <!-- خدمة 5 -->
+            <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition service-card">
+                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-hand-sparkles text-2xl text-pink-600"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">
+                    <span class="arabic-only">عناية بالأظافر</span>
+                    <span class="english-only">Nail Care</span>
+                </h3>
+                <p class="text-gray-600 text-sm mb-2">
+                    <span class="arabic-only">مانيكير وباديكير</span>
+                    <span class="english-only">Manicure & Pedicure</span>
+                </p>
+                <p class="text-xl font-bold text-pink-600">
+                    <span class="arabic-only">تبدأ من ١٢٠</span>
+                    <span class="english-only">From 120</span>
+                    <span class="arabic-numbers">درهم</span>
+                    <span class="english-numbers">AED</span>
+                </p>
+            </div>
+            
+            <!-- خدمة 6 -->
+            <div class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-lg transition service-card">
+                <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-star text-2xl text-pink-600"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">
+                    <span class="arabic-only">عناية بالبشرة</span>
+                    <span class="english-only">Facial Treatments</span>
+                </h3>
+                <p class="text-gray-600 text-sm mb-2">
+                    <span class="arabic-only">تنظيف وتبييض البشرة</span>
+                    <span class="english-only">Cleaning & Whitening</span>
+                </p>
+                <p class="text-xl font-bold text-pink-600">
+                    <span class="arabic-only">تبدأ من ١٨٠</span>
+                    <span class="english-only">From 180</span>
+                    <span class="arabic-numbers">درهم</span>
+                    <span class="english-numbers">AED</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- عروض رمضان -->
+    <div id="offers" class="py-16 relative overflow-hidden" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #5b21b6 100%);">
+        <!-- عناصر رمضان في الخلفية -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 text-white text-8xl">🌙</div>
+            <div class="absolute bottom-10 right-10 text-white text-8xl">⭐</div>
+            <div class="absolute top-1/2 left-1/4 text-white text-6xl">🏮</div>
+            <div class="absolute top-1/3 right-1/4 text-white text-7xl">✨</div>
+            <div class="absolute bottom-1/3 left-1/3 text-white text-5xl">🕌</div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto bg-white/10 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-white/20">
+                <div class="text-center text-white">
+                    <div class="inline-block text-6xl mb-4 animate-pulse">🌙</div>
+                    
+                    <span class="bg-yellow-500 text-gray-900 px-4 py-1 rounded-full text-sm font-bold inline-block mb-4">
+                        <span class="arabic-only">✨ عرض رمضان المميز ✨</span>
+                        <span class="english-only">✨ Special Ramadan Offer ✨</span>
+                    </span>
+                    
+                    <h3 class="text-4xl md:text-5xl font-bold mb-2">
+                        <span class="arabic-only">باقة إشراقة العيد</span>
+                        <span class="english-only">Eid Glow Package</span>
+                    </h3>
+                    
+                    <p class="text-xl text-yellow-300 mb-6">
+                        <span class="arabic-only">Eid Glow Package ✨</span>
+                        <span class="english-only">Eid Glow Package ✨</span>
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-2 md:gap-4 mb-8 max-w-2xl mx-auto">
+                        <div class="bg-white/20 rounded-xl p-3 backdrop-blur-sm">
+                            <i class="fas fa-cut text-2xl mb-1"></i>
+                            <p class="text-sm arabic-only">قص وتصفيف</p>
+                            <p class="text-sm english-only">Haircut & Style</p>
+                        </div>
+                        <div class="bg-white/20 rounded-xl p-3 backdrop-blur-sm">
+                            <i class="fas fa-paint-brush text-2xl mb-1"></i>
+                            <p class="text-sm arabic-only">مكياج ناعم</p>
+                            <p class="text-sm english-only">Soft Makeup</p>
+                        </div>
+                        <div class="bg-white/20 rounded-xl p-3 backdrop-blur-sm">
+                            <i class="fas fa-hand-sparkles text-2xl mb-1"></i>
+                            <p class="text-sm arabic-only">عناية بالأظافر</p>
+                            <p class="text-sm english-only">Nail Care</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <span class="text-gray-300 line-through text-xl ml-2">
+                            <span class="arabic-only">٦٥٠ درهم</span>
+                            <span class="english-only">650 AED</span>
+                        </span>
+                        <span class="text-4xl font-bold text-yellow-300">
+                            <span class="arabic-only">٤٩٩ درهم</span>
+                            <span class="english-only">499 AED</span>
+                        </span>
+                    </div>
+                    
+                    <p class="text-white/80 mb-6">
+                        <span class="arabic-only">✨ العرض ساري طوال شهر رمضان ✨</span>
+                        <span class="english-only">✨ Offer valid throughout Ramadan ✨</span>
+                    </p>
+                    
+                    <a href="#book" class="inline-block bg-yellow-500 text-gray-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-400 transition hover-scale">
+                        <i class="fas fa-gift ml-2"></i>
+                        <span class="arabic-only">احجزي الباقة الآن</span>
+                        <span class="english-only">Book This Package</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- تقييمات العملاء -->
+    <div class="container mx-auto px-4 py-16">
+        <h2 class="text-4xl font-bold text-center mb-12">
+            <span class="arabic-only">ماذا قالوا عنا</span>
+            <span class="english-only">Client Testimonials</span>
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <!-- تقييم 1 -->
+            <div class="bg-gray-50 rounded-xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-pink-200 rounded-full flex items-center justify-center ml-4 flex-shrink-0">
+                        <i class="fas fa-user-circle text-2xl text-pink-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">
+                            <span class="arabic-only">نورة العلي</span>
+                            <span class="english-only">Fatima Al-Ali</span>
+                        </h4>
+                        <div class="text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm">
+                    <span class="arabic-only">"صالون رائع جداً، تعامل راقي وخدمة ممتازة. سعيدة جداً بالنتيجة وأنصح الجميع بتجربته."</span>
+                    <span class="english-only">"Amazing salon, elegant treatment and excellent service. Very happy with the results and recommend everyone to try it."</span>
+                </p>
+            </div>
+            
+            <!-- تقييم 2 -->
+            <div class="bg-gray-50 rounded-xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-pink-200 rounded-full flex items-center justify-center ml-4 flex-shrink-0">
+                        <i class="fas fa-user-circle text-2xl text-pink-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">
+                            <span class="arabic-only">سارة المطيري</span>
+                            <span class="english-only">Amna Al-Mansoori</span>
+                        </h4>
+                        <div class="text-yellow-400 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-600 text-sm">
+                    <span class="arabic-only">"باقة العيد كانت رائعة، أخذتها لأختي وكانت مفاجأة جميلة. شكراً لكم على الاهتمام بالتفاصيل."</span>
+                    <span class="english-only">"The Eid package was wonderful, I got it for my sister and it was a beautiful surprise. Thank you for attention to details."</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- معرض انستغرام -->
+    <div class="bg-gray-50 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-6">
+                <span class="arabic-only">انستغرامنا</span>
+                <span class="english-only">Our Instagram</span>
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                <div class="aspect-square bg-gradient-to-br from-pink-200 to-pink-300 rounded-lg flex items-center justify-center text-pink-600 text-3xl">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="aspect-square bg-gradient-to-br from-purple-200 to-purple-300 rounded-lg flex items-center justify-center text-purple-600 text-3xl">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <div class="aspect-square bg-gradient-to-br from-blue-200 to-blue-300 rounded-lg flex items-center justify-center text-blue-600 text-3xl">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="aspect-square bg-gradient-to-br from-yellow-200 to-yellow-300 rounded-lg flex items-center justify-center text-yellow-600 text-3xl">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- زر حجز أخير -->
+    <div class="container mx-auto px-4 py-12 text-center">
+        <a href="#book" class="bg-pink-600 text-white px-10 py-3 rounded-full text-xl font-bold hover:bg-pink-700 transition inline-block hover-scale">
+            <i class="fas fa-calendar-check ml-2"></i>
+            <span class="arabic-only">احجزي موعدك الآن</span>
+            <span class="english-only">Book Your Appointment Now</span>
+        </a>
+    </div>
+</section>
+
+<!-- صفحة الخدمات -->
+<section id="services" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-10">
+            <span class="arabic-only">جميع خدماتنا</span>
+            <span class="english-only">All Services</span>
+        </h2>
+        
+        <div class="max-w-3xl mx-auto space-y-3">
+            <!-- خدمات (نفس الكود السابق) -->
+            <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow transition flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold">
+                        <span class="arabic-only">قص وتصفيف</span>
+                        <span class="english-only">Haircut & Styling</span>
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        <span class="arabic-only">قصات عصرية وتصفيفات تناسب جميع الأذواق</span>
+                        <span class="english-only">Modern cuts and styles for all tastes</span>
+                    </p>
+                    <span class="text-xs text-gray-500">
+                        <span class="arabic-only">٤٥-٦٠ دقيقة</span>
+                        <span class="english-only">45-60 min</span>
+                    </span>
+                </div>
+                <div class="text-xl font-bold text-pink-600">
+                    <span class="arabic-numbers">١٥٠ د.إ</span>
+                    <span class="english-numbers">150 AED</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow transition flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold">
+                        <span class="arabic-only">صبغات وتلوين</span>
+                        <span class="english-only">Hair Coloring</span>
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        <span class="arabic-only">ألوان عصرية بأجود الخامات العالمية</span>
+                        <span class="english-only">Modern colors with premium products</span>
+                    </p>
+                    <span class="text-xs text-gray-500">
+                        <span class="arabic-only">٩٠-١٢٠ دقيقة</span>
+                        <span class="english-only">90-120 min</span>
+                    </span>
+                </div>
+                <div class="text-xl font-bold text-pink-600">
+                    <span class="arabic-numbers">٣٠٠ د.إ</span>
+                    <span class="english-numbers">300 AED</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow transition flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold">
+                        <span class="arabic-only">سشوار وتصفيف</span>
+                        <span class="english-only">Blow Dry & Styling</span>
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        <span class="arabic-only">تسريحات ناعمة ومموجة للمناسبات</span>
+                        <span class="english-only">Smooth and wavy styles for occasions</span>
+                    </p>
+                    <span class="text-xs text-gray-500">
+                        <span class="arabic-only">٦٠ دقيقة</span>
+                        <span class="english-only">60 min</span>
+                    </span>
+                </div>
+                <div class="text-xl font-bold text-pink-600">
+                    <span class="arabic-numbers">١٢٠ د.إ</span>
+                    <span class="english-numbers">120 AED</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow transition flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold">
+                        <span class="arabic-only">علاجات الشعر</span>
+                        <span class="english-only">Hair Treatments</span>
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        <span class="arabic-only">بروتين وكيراتين وعلاجات مغذية</span>
+                        <span class="english-only">Protein, keratin & nourishing treatments</span>
+                    </p>
+                    <span class="text-xs text-gray-500">
+                        <span class="arabic-only">١٢٠-١٥٠ دقيقة</span>
+                        <span class="english-only">120-150 min</span>
+                    </span>
+                </div>
+                <div class="text-xl font-bold text-pink-600">
+                    <span class="arabic-numbers">٢٠٠ د.إ</span>
+                    <span class="english-numbers">200 AED</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow transition flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold">
+                        <span class="arabic-only">مكياج</span>
+                        <span class="english-only">Makeup</span>
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        <span class="arabic-only">مكياج ناعم أو سموكي حسب الطلب</span>
+                        <span class="english-only">Soft or smoky makeup as requested</span>
+                    </p>
+                    <span class="text-xs text-gray-500">
+                        <span class="arabic-only">٦٠-٩٠ دقيقة</span>
+                        <span class="english-only">60-90 min</span>
+                    </span>
+                </div>
+                <div class="text-xl font-bold text-pink-600">
+                    <span class="arabic-numbers">٢٥٠ د.إ</span>
+                    <span class="english-numbers">250 AED</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg p-4 shadow-sm hover:shadow transition flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold">
+                        <span class="arabic-only">عناية بالأظافر</span>
+                        <span class="english-only">Nail Care</span>
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        <span class="arabic-only">مانيكير وباديكير مع طلاء عادي أو جيل</span>
+                        <span class="english-only">Manicure & pedicure with regular or gel</span>
+                    </p>
+                    <span class="text-xs text-gray-500">
+                        <span class="arabic-only">٦٠ دقيقة</span>
+                        <span class="english-only">60 min</span>
+                    </span>
+                </div>
+                <div class="text-xl font-bold text-pink-600">
+                    <span class="arabic-numbers">١٢٠ د.إ</span>
+                    <span class="english-numbers">120 AED</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة الحجز -->
+<section id="book" class="py-16">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-2">
+            <span class="arabic-only">احجزي موعدك</span>
+            <span class="english-only">Book Your Appointment</span>
+        </h2>
+        
+        <p class="text-center text-gray-600 mb-8 text-sm">
+            <span class="arabic-only">املئي البيانات وسيتم إرسال الحجز عبر واتساب</span>
+            <span class="english-only">Fill in the details and booking will be sent via WhatsApp</span>
+        </p>
+        
+        <div class="max-w-lg mx-auto bg-white rounded-xl shadow-lg p-6">
+            <form id="bookingForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-medium text-sm mb-1">
+                        <span class="arabic-only">الاسم الكامل</span>
+                        <span class="english-only">Full Name</span>
+                    </label>
+                    <input type="text" id="name" required class="w-full border border-gray-200 rounded-lg p-2.5 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-200 text-sm">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 font-medium text-sm mb-1">
+                        <span class="arabic-only">رقم الجوال</span>
+                        <span class="english-only">Phone Number</span>
+                    </label>
+                    <input type="tel" id="phone" required class="w-full border border-gray-200 rounded-lg p-2.5 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-200 text-sm">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 font-medium text-sm mb-1">
+                        <span class="arabic-only">الخدمة المطلوبة</span>
+                        <span class="english-only">Select Service</span>
+                    </label>
+                    <select id="service" required class="w-full border border-gray-200 rounded-lg p-2.5 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-200 text-sm">
+                        <option value="" class="arabic-only">اختاري الخدمة</option>
+                        <option value="" class="english-only">Choose service</option>
+                        <option value="Haircut and Styling" class="arabic-only">قص وتصفيف</option>
+                        <option value="Haircut and Styling" class="english-only">Haircut & Styling</option>
+                        <option value="Hair Coloring" class="arabic-only">صبغات وتلوين</option>
+                        <option value="Hair Coloring" class="english-only">Hair Coloring</option>
+                        <option value="Blow Dry" class="arabic-only">سشوار وتصفيف</option>
+                        <option value="Blow Dry" class="english-only">Blow Dry</option>
+                        <option value="Hair Treatments" class="arabic-only">علاجات شعر</option>
+                        <option value="Hair Treatments" class="english-only">Hair Treatments</option>
+                        <option value="Makeup" class="arabic-only">مكياج</option>
+                        <option value="Makeup" class="english-only">Makeup</option>
+                        <option value="Nail Care" class="arabic-only">عناية بالأظافر</option>
+                        <option value="Nail Care" class="english-only">Nail Care</option>
+                        <option value="Ramadan Package" class="arabic-only">باقة رمضان المميزة</option>
+                        <option value="Ramadan Package" class="english-only">Ramadan Special Package</option>
+                    </select>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-gray-700 font-medium text-sm mb-1">
+                            <span class="arabic-only">التاريخ</span>
+                            <span class="english-only">Date</span>
+                        </label>
+                        <input type="date" id="date" required class="w-full border border-gray-200 rounded-lg p-2.5 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-200 text-sm">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium text-sm mb-1">
+                            <span class="arabic-only">الوقت</span>
+                            <span class="english-only">Time</span>
+                        </label>
+                        <select id="time" required class="w-full border border-gray-200 rounded-lg p-2.5 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-200 text-sm">
+                            <option value="" class="arabic-only">اختاري الوقت</option>
+                            <option value="" class="english-only">Choose time</option>
+                            <option value="10:00 AM">١٠:٠٠ ص / 10:00 AM</option>
+                            <option value="11:00 AM">١١:٠٠ ص / 11:00 AM</option>
+                            <option value="12:00 PM">١٢:٠٠ م / 12:00 PM</option>
+                            <option value="1:00 PM">١:٠٠ م / 1:00 PM</option>
+                            <option value="2:00 PM">٢:٠٠ م / 2:00 PM</option>
+                            <option value="3:00 PM">٣:٠٠ م / 3:00 PM</option>
+                            <option value="4:00 PM">٤:٠٠ م / 4:00 PM</option>
+                            <option value="5:00 PM">٥:٠٠ م / 5:00 PM</option>
+                            <option value="6:00 PM">٦:٠٠ م / 6:00 PM</option>
+                            <option value="7:00 PM">٧:٠٠ م / 7:00 PM</option>
+                            <option value="8:00 PM">٨:٠٠ م / 8:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="button" onclick="sendToWhatsApp()" class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition text-sm hover-scale">
+                    <i class="fab fa-whatsapp ml-1"></i>
+                    <span class="arabic-only">أرسلي الحجز عبر واتساب</span>
+                    <span class="english-only">Send via WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة من نحن -->
+<section id="about" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">
+                <span class="arabic-only">من نحن</span>
+                <span class="english-only">About Us</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="aspect-square bg-gradient-to-br from-pink-100 to-purple-100 rounded-2xl flex items-center justify-center">
+                        <i class="fas fa-regular fa-star text-6xl text-pink-600"></i>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-3">
+                        <span class="arabic-only">صالون لمستي</span>
+                        <span class="english-only">My Touch Salon</span>
+                    </h3>
+                    
+                    <p class="text-gray-600 text-sm mb-3">
+                        <span class="arabic-only">تأسس صالون لمستي عام ٢٠١٨ في دبي لنقدم لكِ تجربة فريدة في عالم الجمال والاسترخاء.</span>
+                        <span class="english-only">My Touch Salon was established in 2018 in Dubai to offer you a unique experience in beauty and relaxation.</span>
+                    </p>
+                    
+                    <p class="text-gray-600 text-sm mb-3">
+                        <span class="arabic-only">نؤمن أن كل امرأة تستحق أن تشعر بالجمال والثقة، لذلك نحرص على تقديم أفضل الخدمات بأعلى معايير الجودة.</span>
+                        <span class="english-only">We believe every woman deserves to feel beautiful and confident, so we ensure the best services with highest quality standards.</span>
+                    </p>
+                    
+                    <p class="text-gray-600 text-sm mb-4">
+                        <span class="arabic-only">فريقنا من الخبيرات المحترفات يضمن لكِ تجربة ممتعة ونتائج مبهرة.</span>
+                        <span class="english-only">Our team of professional experts ensures an enjoyable experience and stunning results.</span>
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="text-center p-3 bg-white rounded-lg shadow-sm">
+                            <div class="text-2xl font-bold text-pink-600">
+                                <span class="arabic-numbers">٥+</span>
+                                <span class="english-numbers">5+</span>
+                            </div>
+                            <div class="text-xs text-gray-600">
+                                <span class="arabic-only">سنوات خبرة</span>
+                                <span class="english-only">Years Exp</span>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center p-3 bg-white rounded-lg shadow-sm">
+                            <div class="text-2xl font-bold text-pink-600">
+                                <span class="arabic-numbers">١٠٠٠+</span>
+                                <span class="english-numbers">1000+</span>
+                            </div>
+                            <div class="text-xs text-gray-600">
+                                <span class="arabic-only">عميلة سعيدة</span>
+                                <span class="english-only">Happy Clients</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- صفحة الاتصال -->
+<section id="contact" class="py-16">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8">
+            <span class="arabic-only">اتصلي بنا</span>
+            <span class="english-only">Contact Us</span>
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div>
+                <div class="bg-white rounded-xl shadow-md p-5 mb-4">
+                    <div class="flex items-start mb-3">
+                        <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-pink-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-sm">
+                                <span class="arabic-only">العنوان</span>
+                                <span class="english-only">Address</span>
+                            </h3>
+                            <p class="text-gray-600 text-sm">
+                                <span class="arabic-only">دبي - جميرا - شارع الملك سلمان</span>
+                                <span class="english-only">Jumeirah - King Salman Street - Dubai</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start mb-3">
+                        <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                            <i class="fas fa-clock text-pink-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-sm">
+                                <span class="arabic-only">ساعات العمل</span>
+                                <span class="english-only">Working Hours</span>
+                            </h3>
+                            <p class="text-gray-600 text-sm">
+                                <span class="arabic-only">السبت - الخميس: ١٠ ص - ١٠ م</span>
+                                <span class="english-only">Sat - Thu: 10 AM - 10 PM</span>
+                            </p>
+                            <p class="text-gray-600 text-sm">
+                                <span class="arabic-only">الجمعة: مغلق</span>
+                                <span class="english-only">Friday: Closed</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                            <i class="fas fa-phone text-pink-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-sm">
+                                <span class="arabic-only">للحجز والاستفسار</span>
+                                <span class="english-only">For Booking</span>
+                            </h3>
+                            <p class="text-gray-600 text-sm">+971 50 123 4567</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex gap-3">
+                    <a href="https://wa.me/971501234567" target="_blank" class="flex-1 bg-green-600 text-white py-2.5 rounded-lg text-center hover:bg-green-700 transition text-sm hover-scale">
+                        <i class="fab fa-whatsapp ml-1"></i>
+                        <span class="arabic-only">واتساب</span>
+                        <span class="english-only">WhatsApp</span>
+                    </a>
+                    <a href="#" class="flex-1 bg-pink-600 text-white py-2.5 rounded-lg text-center hover:bg-pink-700 transition text-sm hover-scale">
+                        <i class="fab fa-instagram ml-1"></i>
+                        <span class="arabic-only">انستغرام</span>
+                        <span class="english-only">Instagram</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="h-64 bg-gray-200 rounded-lg overflow-hidden">
+                <!-- خريطة دبي -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.145917436085!2d55.18883731500723!3d25.20495778389658!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6b6b6b6b6b6b%3A0x6b6b6b6b6b6b6b6b!2sJumeirah%20-%20Dubai!5e0!3m2!1sen!2sae!4v1620000000000!5m2!1sen!2sae" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    title="Dubai Map">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- تذييل الصفحة -->
+<footer class="bg-gray-900 text-white py-6">
+    <div class="container mx-auto px-4 text-center">
+        <p class="text-sm">
+            <span class="arabic-only">© ٢٠٢٤ صالون لمستي - جميع الحقوق محفوظة</span>
+            <span class="english-only">© 2024 My Touch Salon - All Rights Reserved</span>
+        </p>
+        <p class="text-gray-400 text-xs mt-1">
+            <span class="arabic-only">موقع تجريبي لأغراض العرض</span>
+            <span class="english-only">Demo site for display purposes</span>
+        </p>
+    </div>
+</footer>
+
+<script>
+    // تبديل اللغة
+    function toggleLanguage() {
+        const body = document.body;
+        if (body.classList.contains('en')) {
+            body.classList.remove('en');
+            body.setAttribute('dir', 'rtl');
+            localStorage.setItem('language', 'ar');
+        } else {
+            body.classList.add('en');
+            body.setAttribute('dir', 'ltr');
+            localStorage.setItem('language', 'en');
+        }
+    }
+    
+    // تحميل اللغة المحفوظة
+    const savedLanguage = localStorage.getItem('language');
+    if (savedLanguage === 'en') {
+        document.body.classList.add('en');
+        document.body.setAttribute('dir', 'ltr');
+    }
+    
+    // قائمة الجوال
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        const overlay = document.getElementById('menuOverlay');
+        menu.classList.toggle('active');
+        overlay.classList.toggle('active');
+        
+        // منع التمرير خلف القائمة
+        if (menu.classList.contains('active')) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+    }
+    
+    // إغلاق القائمة عند تغيير حجم الشاشة (إذا كبرت)
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 768) { // 768px هو breakpoint md في Tailwind
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('menuOverlay');
+            menu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // إرسال الحجز عبر واتساب
+    function sendToWhatsApp() {
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const service = document.getElementById('service').value;
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('time').value;
+        
+        if (!name || !phone || !service || !date || !time) {
+            const msg = document.body.classList.contains('en') ? 
+                'Please fill all fields' : 
+                'الرجاء تعبئة جميع الحقول';
+            alert(msg);
+            return;
+        }
+        
+        const isEnglish = document.body.classList.contains('en');
+        
+        // تنسيق التاريخ
+        const formattedDate = date.split('-').reverse().join('/');
+        
+        const message = isEnglish ? 
+            `Hello, I would like to book an appointment:
+Name: ${name}
+Service: ${service}
+Date: ${formattedDate}
+Time: ${time}
+Phone: ${phone}` :
+            `مرحباً، أود حجز موعد:
+الاسم: ${name}
+الخدمة: ${service}
+التاريخ: ${formattedDate}
+الوقت: ${time}
+رقم الجوال: ${phone}`;
+        
+        const whatsappNumber = '971501234567';
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+    
+    // زر العودة للأعلى
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 500) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+    });
+    
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+<!-- CSS إضافي بسيط -->
+<style>
+    /* تحسينات عامة */
+    .container {
+        max-width: 1280px;
+    }
+    
+    /* تحسين المسافات */
+    section {
+        scroll-margin-top: 4rem;
+    }
+    
+    /* تحسين أداء الموبايل */
+    @media (max-width: 768px) {
+        .text-4xl {
+            font-size: 2rem;
+        }
+        
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    }
+    
+    /* منع التمرير خلف القائمة */
+    body.menu-open {
+        overflow: hidden;
+    }
+</style>
+
+</body>
+  </html>
